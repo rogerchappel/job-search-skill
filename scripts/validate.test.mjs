@@ -90,6 +90,18 @@ test('documented fresh-checkout setup passes the release check', { skip: process
   assert.equal(release.status, 0, release.stderr);
 });
 
+test('rejects duplicate scripts.test keys instead of silently accepting JSON last-wins behavior', (t) => {
+  const directory = fixture();
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const packagePath = path.join(directory, 'package.json');
+  const packageText = readFileSync(packagePath, 'utf8');
+  writeFileSync(packagePath, packageText.replace('\"test\": \"node --test scripts/validate.test.mjs scripts/release-check.test.mjs\",', '\"test\": \"node --test scripts/validate.test.mjs\",\n    \"test\": \"node --test scripts/validate.test.mjs scripts/release-check.test.mjs\",'));
+
+  const result = spawnSync(process.execPath, [validator], { cwd: directory, encoding: 'utf8' });
+  assert.equal(result.status, 1, result.stdout);
+  assert.match(result.stderr, /^- package\.json contains duplicate script keys: test$/m);
+});
+
 test('reports malformed package.json without a stack trace', (t) => {
   const directory = fixture();
   t.after(() => rmSync(directory, { recursive: true, force: true }));
