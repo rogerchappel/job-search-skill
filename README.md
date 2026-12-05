@@ -2,6 +2,12 @@
 
 Reusable agent instructions for running a focused, evidence-backed job search.
 
+## Prerequisites
+
+- Node.js 20 or later (for validation and packaging checks).
+- Git, if you are cloning the repository or validating a checkout.
+- No runtime dependencies or install step are required.
+
 This repository is a lightweight skill package, not an application. Its value is
 the workflow text an agent can load when helping a job seeker research roles,
 adapt application materials, and track follow-up without inventing facts.
