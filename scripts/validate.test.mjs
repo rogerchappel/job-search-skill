@@ -10,7 +10,6 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const validator = path.join(root, 'scripts', 'validate.mjs');
 const artifacts = [
   ['node_modules/probe.txt', 'node_modules/probe.txt'],
-  ['package-lock.json', 'package-lock.json'],
   ['coverage/probe.txt', 'coverage/probe.txt'],
   ['dist/probe.txt', 'dist/probe.txt'],
   ['debug.log', 'debug.log'],
@@ -80,7 +79,7 @@ test('documented fresh-checkout setup passes the release check', { skip: process
   const directory = fixture();
   t.after(() => rmSync(directory, { recursive: true, force: true }));
 
-  const install = spawnSync('npm', ['install', '--package-lock=false'], { cwd: directory, encoding: 'utf8' });
+  const install = spawnSync('npm', ['ci'], { cwd: directory, encoding: 'utf8' });
   assert.equal(install.status, 0, install.stderr);
   const release = spawnSync('npm', ['run', 'release:check'], {
     cwd: directory,

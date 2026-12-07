@@ -23,7 +23,6 @@ const requiredReadmePhrases = [
 // Local artifacts that must never be present; matches .gitignore exactly.
 const prohibitedArtifactPatterns = [
   /(^|\/)node_modules(\/|$)/,
-  /(^|\/)package-lock\.json$/,
   /(^|\/)coverage(\/|$)/,
   /(^|\/)dist(\/|$)/,
   /\.log(?:\.|$)/,
