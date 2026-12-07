@@ -26,7 +26,7 @@ test('package smoke requires the full published skill, documentation, and sample
 
 test('release:check executes check, test, and package smoke in order', () => {
   const script = packageJson.scripts['release:check'];
-  assert.equal(script, 'npm run check && npm test && npm run package:smoke');
+  assert.equal(script, 'npm ci && npm run check && npm test && npm run package:smoke');
 
   const result = run('npm', ['run', 'release:check']);
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);

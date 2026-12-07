@@ -24,5 +24,8 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
+      - name: Install locked dependencies
+        run: npm ci
+
       - name: Run complete fresh-checkout release check
         run: npm run release:check
