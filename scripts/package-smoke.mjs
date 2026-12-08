@@ -19,6 +19,9 @@ const packOutput = JSON.parse(result.stdout);
 if (!Array.isArray(packOutput) || packOutput.length !== 1 || !Array.isArray(packOutput[0].files)) {
   throw new Error('npm pack dry-run did not return a single package file manifest');
 }
+if (packOutput[0].name !== packageJson.name || packOutput[0].version !== packageJson.version) {
+  throw new Error(`unexpected package metadata: ${packOutput[0].name}@${packOutput[0].version}`);
+}
 const packedFiles = new Set(packOutput[0].files.map(({ path }) => path));
 
 const required = [
