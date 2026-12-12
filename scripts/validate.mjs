@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { duplicateScriptKeys } from './duplicate-scripts.mjs';
 
 const requiredFiles = [
   'README.md',
@@ -84,15 +85,8 @@ if (packageText !== null) {
   try {
     // JSON.parse silently accepts duplicate keys; detect them before parsing so
     // npm's effective scripts cannot differ from what reviewers see in source.
-    const scriptsStart = packageText.indexOf('\"scripts\"');
-    const scriptsOpen = scriptsStart < 0 ? -1 : packageText.indexOf('{', scriptsStart);
-    if (scriptsOpen >= 0) {
-      const scriptsClose = packageText.indexOf('}', scriptsOpen);
-      const scriptsText = packageText.slice(scriptsOpen + 1, scriptsClose);
-      const keys = [...scriptsText.matchAll(/^\s*"((?:\\.|[^"\\])*)"\s*:/gm)].map((match) => match[1]);
-      const duplicates = keys.filter((key, index) => keys.indexOf(key) !== index);
-      if (duplicates.length) errors.push(`package.json contains duplicate script keys: ${[...new Set(duplicates)].join(', ')}`);
-    }
+    const duplicates = duplicateScriptKeys(packageText);
+    if (duplicates.length) errors.push(`package.json contains duplicate script keys: ${duplicates.join(', ')}`);
     pkg = JSON.parse(packageText);
   } catch {
     errors.push('package.json contains invalid JSON');
