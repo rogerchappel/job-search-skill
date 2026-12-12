@@ -206,3 +206,11 @@ for (const state of ['tracked', 'staged']) {
     assert.match(result.stderr, /prohibited local artifacts are present: debug\.log/);
   });
 }
+
+test('detects duplicate script keys despite nested JSON values and ignores nested duplicate names', async () => {
+  const { duplicateScriptKeys } = await import('./duplicate-scripts.mjs');
+  const nested = '{"metadata":{"test":"one","test":"two"},"scripts":{"test":"node test", "build":"node build"}}';
+  assert.deepEqual(duplicateScriptKeys(nested), []);
+  const duplicate = '{"scripts":{"test":"node test","options":{"test":"nested"},"test":"other"}}';
+  assert.deepEqual(duplicateScriptKeys(duplicate), ['test']);
+});
