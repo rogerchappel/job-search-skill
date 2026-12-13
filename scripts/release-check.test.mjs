@@ -24,9 +24,10 @@ test('package smoke requires the full published skill, documentation, and sample
   for (const file of required) assert.ok(declared.includes(file), `package smoke must require ${file}`);
 });
 
-test('release:check executes check, test, and package smoke in order', () => {
+test('release:check runs validation, tests, and package smoke without reinstalling dependencies', () => {
   const script = packageJson.scripts['release:check'];
-  assert.equal(script, 'npm ci && npm run check && npm test && npm run package:smoke');
+  assert.equal(script, 'npm run check && npm test && npm run package:smoke');
+  assert.doesNotMatch(script, /npm ci/);
 
   const result = run('npm', ['run', 'release:check']);
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
@@ -34,6 +35,12 @@ test('release:check executes check, test, and package smoke in order', () => {
   assert.match(result.stdout, /> job-search-skill@[^\n]+ test/);
   assert.match(result.stdout, /> job-search-skill@[^\n]+ package:smoke/);
   assert.match(result.stdout, /job-search-skill package smoke ok/);
+});
+
+test('CI installs locked dependencies once before running release:check', () => {
+  const workflow = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
+  assert.equal((workflow.match(/^\s+run: npm ci\s*$/gm) ?? []).length, 1);
+  assert.equal((workflow.match(/^\s+run: npm run release:check\s*$/gm) ?? []).length, 1);
 });
 
 // Keep the smoke manifest tied to the actual npm pack dry-run, not only its source declarations.
