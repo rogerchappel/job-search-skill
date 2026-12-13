@@ -101,6 +101,21 @@ test('rejects duplicate scripts.test keys instead of silently accepting JSON las
   assert.match(result.stderr, /^- package\.json contains duplicate script keys: test$/m);
 });
 
+test('rejects an unclosed scripts object with a clear validation error', (t) => {
+  const directory = fixture();
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const packagePath = path.join(directory, 'package.json');
+  const packageText = readFileSync(packagePath, 'utf8');
+  const scriptsStart = packageText.indexOf('  "scripts": {');
+  const scriptsEnd = packageText.indexOf('  },', scriptsStart);
+  writeFileSync(packagePath, `${packageText.slice(0, scriptsStart)}  "scripts": {\n${packageText.slice(scriptsStart + 16, scriptsEnd)}`);
+
+  const result = spawnSync(process.execPath, [validator], { cwd: directory, encoding: 'utf8' });
+  assert.equal(result.status, 1, result.stdout);
+  assert.match(result.stderr, /^- package\.json contains an unclosed scripts object$/m);
+  assert.doesNotMatch(result.stderr, /SyntaxError|JSON\.parse/);
+});
+
 test('reports malformed package.json without a stack trace', (t) => {
   const directory = fixture();
   t.after(() => rmSync(directory, { recursive: true, force: true }));

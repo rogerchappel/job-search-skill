@@ -88,8 +88,10 @@ if (packageText !== null) {
     const duplicates = duplicateScriptKeys(packageText);
     if (duplicates.length) errors.push(`package.json contains duplicate script keys: ${duplicates.join(', ')}`);
     pkg = JSON.parse(packageText);
-  } catch {
-    errors.push('package.json contains invalid JSON');
+  } catch (error) {
+    errors.push(error instanceof SyntaxError && error.message === 'Unclosed scripts object'
+      ? 'package.json contains an unclosed scripts object'
+      : 'package.json contains invalid JSON');
   }
 }
 if (pkg !== null) {

@@ -20,7 +20,7 @@ export function duplicateScriptKeys(packageText) {
     else if (char === '{') depth += 1;
     else if (char === '}' && --depth === 0) { close = i; break; }
   }
-  if (close < 0) return [];
+  if (close < 0) throw new SyntaxError('Unclosed scripts object');
 
   const keys = [];
   const objectText = packageText.slice(open + 1, close);
