@@ -62,6 +62,27 @@ cat fixtures/sample-job-posting.md
 Use `docs/role-fit-brief-template.md` to keep requirement matches, gaps,
 tailoring notes, and open questions separate.
 
+### End-to-end example
+
+Ask the skill to review the included synthetic candidate notes against the
+synthetic posting. For example:
+
+```text
+Using fixtures/sample-resume.md and fixtures/sample-job-posting.md, complete
+docs/role-fit-brief-template.md for the Customer Success Operations Associate
+role. Use only evidence in the files, label unsupported requirements as gaps,
+and leave unknown details as open questions.
+```
+
+Expected output: a completed brief that connects dashboard and CRM-reporting
+experience to the posting, identifies the posting's two-year experience
+requirement as unverified (the fixture gives no duration), notes Salesforce as
+similar-CRM evidence rather than claiming Salesforce specifically, and leaves
+company/source date and any missing experience details open. The brief should
+not invent an overall qualification, dates, or metrics. This is an instruction
+for a human/agent to perform; no script submits an application or contacts an
+employer.
+
 ## Workflow
 
 1. Confirm the search target and constraints.
