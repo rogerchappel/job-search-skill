@@ -55,3 +55,21 @@ clarifying question before proceeding.
 Treat resumes, compensation, identity documents, addresses, phone numbers, and
 immigration details as sensitive. Keep them out of public artifacts unless the
 user requests a shareable version and confirms what should remain.
+
+## Worked Example
+
+Use the synthetic files `fixtures/sample-resume.md` and
+`fixtures/sample-job-posting.md` with `docs/role-fit-brief-template.md`. Request:
+
+> Complete the role-fit brief for the Customer Success Operations Associate
+> role using only those files. Separate direct evidence from gaps and leave
+> unknown details as open questions.
+
+Expected output includes the candidate's renewal-risk dashboard and CRM reporting
+as relevant evidence, while identifying the posting's two-year experience
+requirement as unverified because the candidate fixture gives no duration.
+Mention Salesforce only as similar-CRM experience, not as a fact (the fixture
+says Salesforce reports, so it is supported); do not infer dates, metrics, or a
+qualification verdict. Leave company/source date and other missing details
+open. This example is an advisory exercise: the skill does not apply or contact
+anyone.
