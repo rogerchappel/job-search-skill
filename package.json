@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "check": "node scripts/validate.mjs",
-    "test": "node --test scripts/validate.test.mjs scripts/release-check.test.mjs",
+    "test": "node --test scripts/validate.test.mjs scripts/release-check.test.mjs scripts/duplicate-scripts.test.mjs",
     "package:smoke": "node scripts/package-smoke.mjs",
     "release:check": "npm run check && npm test && npm run package:smoke"
   },

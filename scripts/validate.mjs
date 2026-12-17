@@ -91,7 +91,9 @@ if (packageText !== null) {
   } catch (error) {
     errors.push(error instanceof SyntaxError && error.message === 'Unclosed scripts object'
       ? 'package.json contains an unclosed scripts object'
-      : 'package.json contains invalid JSON');
+      : error instanceof SyntaxError && error.message.startsWith('Expected')
+        ? 'package.json contains invalid JSON'
+        : 'package.json contains invalid JSON');
   }
 }
 if (pkg !== null) {
