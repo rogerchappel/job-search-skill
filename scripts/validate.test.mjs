@@ -94,7 +94,7 @@ test('rejects duplicate scripts.test keys instead of silently accepting JSON las
   t.after(() => rmSync(directory, { recursive: true, force: true }));
   const packagePath = path.join(directory, 'package.json');
   const packageText = readFileSync(packagePath, 'utf8');
-  writeFileSync(packagePath, packageText.replace('\"test\": \"node --test scripts/validate.test.mjs scripts/release-check.test.mjs\",', '\"test\": \"node --test scripts/validate.test.mjs\",\n    \"test\": \"node --test scripts/validate.test.mjs scripts/release-check.test.mjs\",'));
+  writeFileSync(packagePath, packageText.replace('\"test\": \"node --test scripts/validate.test.mjs scripts/release-check.test.mjs scripts/duplicate-scripts.test.mjs\",', '\"test\": \"node --test scripts/validate.test.mjs\",\n    \"test\": \"node --test scripts/validate.test.mjs scripts/release-check.test.mjs scripts/duplicate-scripts.test.mjs\",'));
 
   const result = spawnSync(process.execPath, [validator], { cwd: directory, encoding: 'utf8' });
   assert.equal(result.status, 1, result.stdout);
