@@ -68,6 +68,18 @@ test('skips git artifact inventory outside a worktree while retaining artifact c
   assert.match(result.stdout, /job-search-skill release checks passed/);
 });
 
+test('rejects a role-fit brief template missing a required section', (t) => {
+  const directory = fixture();
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const template = path.join(directory, 'docs', 'role-fit-brief-template.md');
+  const text = readFileSync(template, 'utf8');
+  writeFileSync(template, text.replace('## Evidence Match\n', ''));
+
+  const result = spawnSync(process.execPath, [validator], { cwd: directory, encoding: 'utf8' });
+  assert.equal(result.status, 1, result.stdout);
+  assert.match(result.stderr, /^- docs\/role-fit-brief-template\.md missing ## Evidence Match$/m);
+});
+
 test('accepts a clean isolated checkout', (t) => {
   const directory = fixture();
   t.after(() => rmSync(directory, { recursive: true, force: true }));

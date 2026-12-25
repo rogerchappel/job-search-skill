@@ -14,6 +14,17 @@ const requiredFiles = [
   'docs/role-fit-brief-template.md'
 ];
 
+const requiredRoleFitSections = [
+  '# Role-Fit Brief',
+  '## Request',
+  '## Fit Summary',
+  '## Evidence Match',
+  '## Gaps And Risks',
+  '## Tailoring Notes',
+  '## Open Questions',
+  '## Next Actions'
+];
+
 const requiredReadmePhrases = [
   '# job-search-skill',
   '## Usage',
@@ -63,6 +74,15 @@ for (const path of requiredFiles) {
     if (fs.statSync(path).size === 0) errors.push(`${path} is missing or empty`);
   } catch {
     errors.push(`${path} is missing or unreadable`);
+  }
+}
+
+const roleFitTemplate = contents.get('docs/role-fit-brief-template.md') ?? readRequiredFile('docs/role-fit-brief-template.md');
+if (roleFitTemplate !== null) {
+  for (const section of requiredRoleFitSections) {
+    if (!roleFitTemplate.split(/\r?\n/).includes(section)) {
+      errors.push(`docs/role-fit-brief-template.md missing ${section}`);
+    }
   }
 }
 
